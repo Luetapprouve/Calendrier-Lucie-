@@ -729,6 +729,113 @@ body {
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
+
+/* ===== TABS ===== */
+.tabs-bar {
+  display: flex;
+  gap: 0;
+  background: white;
+  border-bottom: 2px solid var(--border);
+  padding: 0 20px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 18px;
+  font-family: 'Nunito', ui-rounded, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  margin-bottom: -2px;
+}
+.tab-btn:hover { color: var(--dark); }
+.tab-btn.active { color: var(--terra); border-bottom-color: var(--terra); }
+
+/* ===== REPAS VIEW ===== */
+.repas-view {
+  display: none;
+  padding: 20px;
+  overflow-y: auto;
+  height: calc(100vh - 150px);
+}
+.repas-view.visible { display: block; }
+.week-view.hidden { display: none; }
+
+.repas-section {
+  margin-bottom: 28px;
+}
+
+.repas-section-title {
+  font-family: 'Fredoka One', 'Arial Rounded MT Bold', ui-rounded, sans-serif;
+  font-size: 20px;
+  color: var(--warm-brown);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.repas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.repas-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  border: 2px solid var(--border);
+  transition: all 0.2s;
+}
+.repas-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+
+.repas-card-title {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--dark);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.repas-card.sage { border-top: 4px solid var(--sage); }
+.repas-card.terra { border-top: 4px solid var(--terra); }
+.repas-card.blue { border-top: 4px solid var(--blue); }
+.repas-card.yellow { border-top: 4px solid var(--yellow); }
+
+.repas-item {
+  font-size: 12px;
+  color: #555;
+  padding: 4px 0;
+  border-bottom: 1px solid #F5F5F5;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.5;
+}
+.repas-item:last-child { border-bottom: none; }
+.repas-item::before { content: "›"; color: var(--sage); font-weight: bold; flex-shrink: 0; }
+
+.repas-note {
+  background: var(--sage-pale);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #3A6B38;
+  margin-top: 8px;
+  font-style: italic;
+}
+
 /* SCROLLBAR */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -750,15 +857,138 @@ body {
   </div>
 </div>
 
-<div class="legend">
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab('planning')">📅 Mon Planning</button>
+  <button class="tab-btn" onclick="switchTab('repas')">🍽️ Mes Repas</button>
+</div>
+
+<div class="legend" id="legendBar">
   <span class="legend-label">Catégories :</span>
   <span class="legend-item li-sage">🌱 Bien-être & sport</span>
   <span class="legend-item li-terra">🌸 Lu' & approuvé</span>
   <span class="legend-item li-blue">🏠 Vie perso</span>
 </div>
 
-<div class="main">
-  <div class="week-view">
+<!-- VUE REPAS -->
+<div class="repas-view" id="repasView">
+  <div class="repas-section">
+    <div class="repas-section-title">☀️ Petits-déjeuners — 5 idées variées</div>
+    <div class="repas-grid">
+      <div class="repas-card sage">
+        <div class="repas-card-title">🌾 Porridge gourmand <span style="font-size:10px;color:var(--muted);font-weight:400">(Lun · Mer)</span></div>
+        <div class="repas-item">40g flocons d'avoine fins + lait (normal ou végétal)</div>
+        <div class="repas-item">½ banane en tranches + 1 c.à.c. miel</div>
+        <div class="repas-item">1 poignée myrtilles ou framboises</div>
+        <div class="repas-note">Doux pour le côlon, naturellement sucré 🌿</div>
+      </div>
+      <div class="repas-card sage">
+        <div class="repas-card-title">🥞 Pancakes banane-avoine <span style="font-size:10px;color:var(--muted);font-weight:400">(Mar · Ven)</span></div>
+        <div class="repas-item">1 banane + 1 œuf + 3 c.à.s. flocons d'avoine mixés</div>
+        <div class="repas-item">Cuire à la poêle sans beurre</div>
+        <div class="repas-item">Topping : yaourt grec + filet de miel</div>
+        <div class="repas-note">Zéro sucre ajouté, côté gourmand garanti ✨</div>
+      </div>
+      <div class="repas-card terra">
+        <div class="repas-card-title">🫙 Bol yaourt façon dessert <span style="font-size:10px;color:var(--muted);font-weight:400">(Jeu)</span></div>
+        <div class="repas-item">1 yaourt grec nature (ou de coco)</div>
+        <div class="repas-item">1 c.à.s. purée d'amande ou noisette</div>
+        <div class="repas-item">Fruits frais + 1 carré chocolat noir 70%</div>
+        <div class="repas-note">Satiété longue durée sans pic de glycémie 💪</div>
+      </div>
+      <div class="repas-card terra">
+        <div class="repas-card-title">🍞 Toast sarrasin gourmand <span style="font-size:10px;color:var(--muted);font-weight:400">(Sam)</span></div>
+        <div class="repas-item">2 tranches pain de sarrasin toasté</div>
+        <div class="repas-item">Option douce : purée d'amande + banane</div>
+        <div class="repas-item">Option salée : avocat + œuf poché + graines</div>
+        <div class="repas-note">Adapté au côlon irritable 🌸</div>
+      </div>
+      <div class="repas-card yellow">
+        <div class="repas-card-title">🥐 Brunch plaisir <span style="font-size:10px;color:var(--muted);font-weight:400">(Dim)</span></div>
+        <div class="repas-item">Œufs brouillés aux herbes + saumon</div>
+        <div class="repas-item">Salade de fruits frais à la menthe</div>
+        <div class="repas-item">1 tranche pain de sarrasin toasté</div>
+        <div class="repas-note">Le dimanche on profite ! 🥂</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="repas-section">
+    <div class="repas-section-title">🥗 Déjeuners — idées simples à la maison</div>
+    <div class="repas-grid">
+      <div class="repas-card sage">
+        <div class="repas-card-title">🥣 Bowl végétal</div>
+        <div class="repas-item">Riz basmati ou quinoa</div>
+        <div class="repas-item">Légumes rôtis au four (courgette, patate douce)</div>
+        <div class="repas-item">Œuf mollet ou pois chiches</div>
+        <div class="repas-item">Sauce tahini-citron</div>
+      </div>
+      <div class="repas-card sage">
+        <div class="repas-card-title">🍲 Soupe + protéine</div>
+        <div class="repas-item">Soupe maison (carotte-gingembre, poireau...)</div>
+        <div class="repas-item">1 œuf dur ou sardines en boîte</div>
+        <div class="repas-item">Galette de riz pour l'appoint</div>
+      </div>
+      <div class="repas-card sage">
+        <div class="repas-card-title">🥗 Salade complète</div>
+        <div class="repas-item">Verdure + tomates + concombre</div>
+        <div class="repas-item">Thon, poulet froid ou lentilles</div>
+        <div class="repas-item">Huile d'olive + citron + herbes + noix</div>
+      </div>
+      <div class="repas-card blue">
+        <div class="repas-card-title">🍳 Omelette légère</div>
+        <div class="repas-item">2 œufs + légumes du frigo</div>
+        <div class="repas-item">Courgette, épinards ou champignons</div>
+        <div class="repas-item">Fromage de chèvre ou feta + salade</div>
+      </div>
+      <div class="repas-card blue">
+        <div class="repas-card-title">🍝 Pasta digeste</div>
+        <div class="repas-item">Pâtes de riz ou de sarrasin</div>
+        <div class="repas-item">Sauce tomate maison + basilic + parmesan</div>
+        <div class="repas-item">Thon ou poulet en protéine</div>
+      </div>
+      <div class="repas-card blue">
+        <div class="repas-card-title">🌯 Wrap rapide</div>
+        <div class="repas-item">Galette de maïs ou sarrasin</div>
+        <div class="repas-item">Hummus + crudités + avocat</div>
+        <div class="repas-item">Poulet ou pois chiches + citron + paprika</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="repas-section">
+    <div class="repas-section-title">🌙 Dîners — pour vous deux, sans régime militaire</div>
+    <div class="repas-grid">
+      <div class="repas-card blue">
+        <div class="repas-card-title">🐟 Soir poisson <span style="font-size:10px;color:var(--muted);font-weight:400">2x/sem</span></div>
+        <div class="repas-item">Saumon au four + légumes vapeur + riz basmati</div>
+        <div class="repas-item">Cabillaud + purée patate douce + haricots verts</div>
+        <div class="repas-item">Crevettes sautées + nouilles de riz + pak choï</div>
+      </div>
+      <div class="repas-card sage">
+        <div class="repas-card-title">🥦 Soir végétarien <span style="font-size:10px;color:var(--muted);font-weight:400">2x/sem</span></div>
+        <div class="repas-item">Curry de pois chiches + riz basmati</div>
+        <div class="repas-item">Gratin de légumes + lentilles vertes</div>
+        <div class="repas-item">Buddha bowl quinoa + légumes rôtis + tahini</div>
+      </div>
+      <div class="repas-card terra">
+        <div class="repas-card-title">🍗 Soir viande <span style="font-size:10px;color:var(--muted);font-weight:400">1x/sem</span></div>
+        <div class="repas-item">Poulet rôti aux herbes + légumes de saison</div>
+        <div class="repas-item">Escalope de dinde + ratatouille</div>
+        <div class="repas-item">Boulettes de bœuf maison + courgettes sautées</div>
+      </div>
+      <div class="repas-card yellow">
+        <div class="repas-card-title">😊 Soir plaisir <span style="font-size:10px;color:var(--muted);font-weight:400">1x/sem</span></div>
+        <div class="repas-item">Pizza maison sur base sarrasin</div>
+        <div class="repas-item">Raclette légère avec légumes cuits</div>
+        <div class="repas-item">Sushi maison ou japonais</div>
+        <div class="repas-note">Un repas plaisir par semaine, c'est essentiel ! 🌸</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="mainView">
+  <div class="week-view" id="weekViewEl">
     <div class="week-grid" id="weekGrid"></div>
   </div>
 
@@ -796,6 +1026,7 @@ body {
     </div>
   </div>
 </div>
+</div>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
@@ -822,6 +1053,28 @@ body {
 <div class="toast" id="toast"></div>
 
 <script>
+// ===== TABS =====
+function switchTab(tab) {
+  const planningEl = document.getElementById('mainView');
+  const repasEl = document.getElementById('repasView');
+  const legendEl = document.getElementById('legendBar');
+  const btns = document.querySelectorAll('.tab-btn');
+
+  btns.forEach(b => b.classList.remove('active'));
+
+  if (tab === 'planning') {
+    planningEl.style.display = 'grid';
+    repasEl.classList.remove('visible');
+    legendEl.style.display = 'flex';
+    btns[0].classList.add('active');
+  } else {
+    planningEl.style.display = 'none';
+    repasEl.classList.add('visible');
+    legendEl.style.display = 'none';
+    btns[1].classList.add('active');
+  }
+}
+
 // ===== DATA =====
 const DAYS_FR = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const DAYS_SHORT = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
